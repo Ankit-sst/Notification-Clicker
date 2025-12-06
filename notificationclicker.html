@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Notification Clicker</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            transition: background 0.4s, color 0.4s;
+        }
+
+        body.dark {
+            background: #111;
+            color: white;
+        }
+
+        .card {
+            width: 350px;
+            margin: 90px auto;
+            padding: 25px;
+            border-radius: 20px;
+            background: white;
+            text-align: center;
+            transition: 0.3s;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark .card {
+            background: #1d1d1d;
+            box-shadow: 0 5px 20px rgba(255, 255, 255, 0.05);
+        }
+
+        .card:hover {
+            transform: scale(1.03);
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .glow-btn {
+            background: linear-gradient(90deg, #8a5cff, #ff6dcf);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glow-btn:hover {
+            box-shadow: 0 0 15px #b084ff;
+            transform: scale(1.05);
+        }
+
+        .normal-btn {
+            background: #222;
+            color: white;
+        }
+
+        body.dark .normal-btn {
+            background: #eee;
+            color: black;
+        }
+
+        .normal-btn:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h1>Notification Clicker</h1>
+        <p>Click a button to enable notifications or send one.</p>
+        <button id="enableBtn" class="glow-btn">
+            <i class="ri-notification-2-line"></i>
+            Enable Notifications
+        </button>
+        <button id="sendBtn" class="normal-btn">
+            <i class="ri-send-plane-2-line"></i>
+            Send Notification
+        </button>
+    </div>
+    <script>
+        const body = document.body;
+        const enableBtn = document.getElementById("enableBtn");
+        const sendBtn = document.getElementById("sendBtn");
+        enableBtn.addEventListener("click", () => {
+            Notification.requestPermission().then(permission => {
+                if (permission === "granted") {
+                    alert("Notifications Enabled!");
+                }
+            });
+        });
+        sendBtn.addEventListener("click", () => {
+            if (Notification.permission === "granted") {
+                new Notification("Hey there!", {
+                    body: "👋 This is your notification!",
+                    icon: "https://cdn-icons-png.flaticon.com/512/1827/1827311.png"
+                });
+            } else {
+                alert("Please enable notifications first.");
+            }
+        });
+    </script>
+</body>
+
+</html>
